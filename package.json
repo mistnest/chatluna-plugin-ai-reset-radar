@@ -1,0 +1,94 @@
+{
+  "name": "chatluna-plugin-ai-reset-radar",
+  "version": "0.1.0",
+  "description": "Real-time AI quota reset radar for ChatLuna v2 (OpenAI Codex & Google Gemini/Antigravity) with timezone conversion, chunked translation, optional card rendering, and native AI tool.",
+  "type": "module",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "chatluna",
+    "chatluna-plugin",
+    "codex",
+    "gemini",
+    "antigravity",
+    "reset",
+    "quota",
+    "monitor",
+    "radar"
+  ],
+  "author": "mistnest",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mistnest/chatluna-plugin-ai-reset-radar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mistnest/chatluna-plugin-ai-reset-radar/issues"
+  },
+  "homepage": "https://github.com/mistnest/chatluna-plugin-ai-reset-radar#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "schemastery": "^3.18.0"
+  },
+  "peerDependencies": {
+    "chatluna": "^2.0.0-alpha.0",
+    "cordis": "^4.0.0-rc.16 || ^4.0.0",
+    "@satorijs/core": "^4.6.0",
+    "koishi": "*",
+    "chatluna-plugin-puppeteer": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@satorijs/core": {
+      "optional": true
+    },
+    "koishi": {
+      "optional": true
+    },
+    "chatluna-plugin-puppeteer": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "cordis": {
+    "category": "manage",
+    "description": {
+      "zh": "AI 额度重置实时雷达（Codex + Gemini/Antigravity）：对接官方预测与分类接口，自动换算本地时间、全文分块翻译、可选 X 风格卡片推送，并内置查询指令与 AI 工具。",
+      "en": "Real-time AI quota reset radar (OpenAI Codex & Google Gemini/Antigravity): evidence-led upstream detection, local timezone conversion, full-text translation, optional card rendering, chat commands, and native AI tool."
+    },
+    "service": {
+      "required": [
+        "satori"
+      ],
+      "optional": [
+        "koishi",
+        "puppeteer",
+        "tools"
+      ]
+    }
+  }
+}
